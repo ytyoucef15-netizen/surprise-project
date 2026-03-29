@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مفاجأة لـ Faiza 🎀</title>
+    <style>
+        body { background-color: #ffe4e1; font-family: 'Comic Sans MS', cursive; text-align: center; color: #d02090; }
+        .container { margin-top: 50px; background: white; padding: 30px; border-radius: 20px; display: inline-block; border: 5px solid #ffb6c1; }
+        input { padding: 10px; border-radius: 10px; border: 2px solid #ffb6c1; margin: 10px; }
+        button { background-color: #ffb6c1; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; color: white; font-weight: bold; }
+        .hidden { display: none; }
+        img { width: 150px; }
+    </style>
+</head>
+<body>
+    <div class="container" id="login-box">
+        <img src="https://upload.wikimedia.org/wikipedia/en/0/05/Hello_kitty_character_portrait.png" alt="Hello Kitty">
+        <h2>🎀 صندوق المفاجآت السري 🎀</h2>
+        <p>أدخلي كلمة السر لفتح المفاجأة:</p>
+        <input type="password" id="password" placeholder="كلمة السر...">
+        <button onclick="checkPassword()">فتح ✨</button>
+    </div>
+
+    <div id="content" class="hidden">
+        <h1>أهلاً فايزة! ✨</h1>
+        <div id="countdown"></div>
+        <p>💖 أنتي رائعة حقاً! 💖</p>
+        <button onclick="playSong()">🎵 استمعي للأغنية الخاصة</button>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const pass = document.getElementById('password').value;
+            if(pass.toLowerCase() === 'faiza') {
+                document.getElementById('login-box').classList.add('hidden');
+                document.getElementById('content').classList.remove('hidden');
+                startCountdown();
+            } else {
+                alert('خطأ! تلميح: اسمك الجميل 😉');
+            }
+        }
+
+        function startCountdown() {
+            const today = new Date();
+            let bday = new Date(today.getFullYear(), 8, 21); // سبتمبر هو شهر 8 في JS
+            if (today > bday) bday.setFullYear(today.getFullYear() + 1);
+            const diff = Math.ceil((bday - today) / (1000 * 60 * 60 * 24));
+            document.getElementById('countdown').innerHTML = `<h3>⏳ متبقي على عيد ميلادك (21 سبتمبر): ${diff} يوم! 🎂</h3>`;
+        }
+
+        function playSong() {
+            window.open("https://www.youtube.com/watch?v=5wRWniH7rt8", "_blank");
+        }
+    </script>
+</body>
+</html>
